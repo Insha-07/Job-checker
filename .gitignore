@@ -1,0 +1,12 @@
+# Python
+backend/venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets (for later, when you add API keys)
+.env
+
+# Editor and OS
+.vscode/
+.DS_Store
