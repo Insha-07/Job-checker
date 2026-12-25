@@ -1,0 +1,63 @@
+Job Checker
+
+A Chrome extension with a Python (Flask) backend that scans a job posting for common scam warning signs and shows a simple risk badge with the reasons behind it.
+
+Important: Job Checker is a risk-screening aid, not a verification service. It can flag warning signs, but it cannot prove that a job is real. A "Low risk" result means no red flags were found in the text, not that the employer is genuine. Always verify the company independently.
+
+Features
+Smart text capture. The extension reads the job text in this order:
+Text the user has highlighted
+Structured JobPosting data embedded in the page (used by many job sites and career pages)
+A detected job-description section of the page
+The whole page, as a last resort
+Scam-pattern detection. Flags payment requests, "no interview" claims, urgency pressure, WhatsApp/Telegram-only contact, and unrealistic earnings promises.
+Email checks. Looks at the contact email addresses found in the posting.
+Transparent results. Every badge comes with the reasons behind it and a note showing which text was checked.
+Honest wording. The extension never labels a post as "real"; it only reports whether red flags were found.
+How It Works
+Job page  -->  Chrome extension  -->  Flask backend  -->  Chrome extension
+              (reads the text)       (runs the checks)    (shows the badge)
+The user clicks Check this job on a job page.
+The extension extracts the job text and sends it to the backend.
+The backend applies its rules, adds up a risk score, and returns a verdict with reasons.
+The extension displays the verdict.
+Project Structure
+job-checker/
+├── backend/
+│   ├── app.py            # Flask routes (request handling and validation)
+│   ├── checks.py         # Detection logic and verdict calculation
+│   ├── rules.py          # Scam patterns, weights, and email domain lists
+│   ├── test_checks.py    # Automated tests
+│   └── requirements.txt
+└── extension/
+    ├── manifest.json     # Chrome extension configuration (Manifest V3)
+    ├── popup.html        # Popup interface
+    └── popup.js          # Text extraction and result display
+Getting Started
+Prerequisites
+Python 3.10 or newer
+Google Chrome (or another Chromium-based browser)
+1. Run the backend
+bash
+cd backend
+python -m venv venv
+
+# Windows
+venv\Scripts\activate
+# macOS / Linux
+source venv/bin/activate
+
+pip install -r requirements.txt
+flask --app app run
+
+The server runs at http://127.0.0.1:5000. Open http://127.0.0.1:5000/health to confirm it responds with {"status": "ok"}.
+
+2. Load the extension
+Open chrome://extensions.
+Turn on Developer mode.
+Click Load unpacked and select the extension folder.
+Pin Job Checker to the toolbar.
+3. Use it
+Open a job posting.
+Optionally, highlight the job text for the most accurate result.
+Click the Job Checker icon, then Check this job.
