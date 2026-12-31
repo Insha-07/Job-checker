@@ -12,7 +12,6 @@ A Chrome extension with a Python (Flask) backend that scans job postings for com
 - **Email checks.** Flags contact addresses that use free email services.
 - **Company details.** For low-risk posts, shows whatever can be found: company name, employee count, LinkedIn page, website and contact email.
 - **Company lookup.** Searches Wikidata for the company's official website, then checks that website for a contact email.
-- **Manual check.** The toolbar button checks highlighted text or the current page on demand.
 
 ## How It Works
 
@@ -77,12 +76,10 @@ The server runs at `http://127.0.0.1:5000`. Open `http://127.0.0.1:5000/health` 
 1. Open `chrome://extensions`.
 2. Turn on **Developer mode**.
 3. Click **Load unpacked** and select the `extension` folder.
-4. Pin **Job Checker** to the toolbar.
 
 ### 3. Use it
 
 - **Automatic:** open a job posting and wait a few seconds for the card.
-- **Manual:** highlight the job text, click the Job Checker icon, then **Check this job**.
 
 After changing extension files, reload the extension and refresh the job page.
 
